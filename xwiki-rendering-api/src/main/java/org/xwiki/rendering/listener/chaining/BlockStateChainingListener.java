@@ -47,75 +47,145 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
      */
     public enum Event
     {
-        /** No event. */
+        /**
+         * No event.
+         */
         NONE,
-        /** A definition description event. */
+        /**
+         * A definition description event.
+         */
         DEFINITION_DESCRIPTION,
-        /** A definition term event. */
+        /**
+         * A definition term event.
+         */
         DEFINITION_TERM,
-        /** A definition list event. */
+        /**
+         * A definition list event.
+         */
         DEFINITION_LIST,
-        /** A document event. */
+        /**
+         * A document event.
+         */
         DOCUMENT,
-        /** A format event. */
+        /**
+         * A format event.
+         */
         FORMAT,
-        /** A header event. */
+        /**
+         * A header event.
+         */
         HEADER,
-        /** A link event. */
+        /**
+         * A link event.
+         */
         LINK,
-        /** A list event. */
+        /**
+         * A list event.
+         */
         LIST,
-        /** A list item event. */
+        /**
+         * A list item event.
+         */
         LIST_ITEM,
-        /** A macro marker event. */
+        /**
+         * A macro marker event.
+         */
         MACRO_MARKER,
-        /** A paragraph event. */
+        /**
+         * A paragraph event.
+         */
         PARAGRAPH,
-        /** A quotation event. */
+        /**
+         * A quotation event.
+         */
         QUOTATION,
-        /** A quotation line event. */
+        /**
+         * A quotation line event.
+         */
         QUOTATION_LINE,
-        /** A section event. */
+        /**
+         * A section event.
+         */
         SECTION,
-        /** A table event. */
+        /**
+         * A table event.
+         */
         TABLE,
-        /** A table cell event. */
+        /**
+         * A table cell event.
+         */
         TABLE_CELL,
-        /** A table head cell event. */
+        /**
+         * A table head cell event.
+         */
         TABLE_HEAD_CELL,
-        /** A table row event. */
+        /**
+         * A table row event.
+         */
         TABLE_ROW,
-        /** A raw text event. */
+        /**
+         * A raw text event.
+         */
         RAW_TEXT,
-        /** An empty lines event. */
+        /**
+         * An empty lines event.
+         */
         EMPTY_LINES,
-        /** A horizontal line event. */
+        /**
+         * A horizontal line event.
+         */
         HORIZONTAL_LINE,
-        /** An id event. */
+        /**
+         * An id event.
+         */
         ID,
-        /** An image event. */
+        /**
+         * An image event.
+         */
         IMAGE,
-        /** A new line event. */
+        /**
+         * A new line event.
+         */
         NEW_LINE,
-        /** A space event. */
+        /**
+         * A space event.
+         */
         SPACE,
-        /** A special symbol event. */
+        /**
+         * A special symbol event.
+         */
         SPECIAL_SYMBOL,
-        /** A macro event. */
+        /**
+         * A macro event.
+         */
         MACRO,
-        /** An inline verbatim event. */
+        /**
+         * An inline verbatim event.
+         */
         VERBATIM_INLINE,
-        /** A standalone verbatim event. */
+        /**
+         * A standalone verbatim event.
+         */
         VERBATIM_STANDALONE,
-        /** A word event. */
+        /**
+         * A word event.
+         */
         WORD,
-        /** A figure event. */
+        /**
+         * A figure event.
+         */
         FIGURE,
-        /** A figure caption event. */
+        /**
+         * A figure caption event.
+         */
         FIGURE_CAPTION,
-        /** A metadata event. */
+        /**
+         * A metadata event.
+         */
         META_DATA,
-        /** A group event. */
+        /**
+         * A group event.
+         */
         GROUP
     }
 
@@ -1071,13 +1141,17 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
 
     private static final class ListState
     {
-        /** The index of the current item in the list. */
+        /**
+         * The index of the current item in the list.
+         */
         public int listItemIndex = -1;
     }
 
     private static final class DefinitionListState
     {
-        /** The index of the current item in the definition list. */
+        /**
+         * The index of the current item in the definition list.
+         */
         public int definitionListItemIndex = -1;
     }
 }

@@ -56,10 +56,14 @@ public interface Block extends Cloneable
     enum Axes
     {
 
-        /** Just the context block itself. */
+        /**
+         * Just the context block itself.
+         */
         SELF,
 
-        /** The parent of the context block, if there is one. */
+        /**
+         * The parent of the context block, if there is one.
+         */
         PARENT,
 
         /**
@@ -75,13 +79,19 @@ public interface Block extends Cloneable
          */
         ANCESTOR_OR_SELF,
 
-        /** The children of the context block. */
+        /**
+         * The children of the context block.
+         */
         CHILD,
 
-        /** The descendants of the context block; a descendant is a child or a child of a child and so on. */
+        /**
+         * The descendants of the context block; a descendant is a child or a child of a child and so on.
+         */
         DESCENDANT,
 
-        /** The context block and the descendants of the context block. */
+        /**
+         * The context block and the descendants of the context block.
+         */
         DESCENDANT_OR_SELF,
 
         /**
@@ -90,7 +100,9 @@ public interface Block extends Cloneable
          */
         FOLLOWING,
 
-        /** All the following siblings of the context block. */
+        /**
+         * All the following siblings of the context block.
+         */
         FOLLOWING_SIBLING,
 
         /**
@@ -99,7 +111,9 @@ public interface Block extends Cloneable
          */
         PRECEDING,
 
-        /** All the preceding siblings of the context block. */
+        /**
+         * All the preceding siblings of the context block.
+         */
         PRECEDING_SIBLING
     }
 

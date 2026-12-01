@@ -65,26 +65,40 @@ import org.xwiki.rendering.util.IdGenerator;
 @Singleton
 public class PutFootnotesMacro extends AbstractMacro<FootnoteMacroParameters>
 {
-    /** The name of this macro. */
+    /**
+     * The name of this macro.
+     */
     public static final String MACRO_NAME = "putFootnotes";
 
-    /** The description of the macro. */
+    /**
+     * The description of the macro.
+     */
     private static final String DESCRIPTION = "Displays the footnotes defined so far."
         + " If missing, all footnotes are displayed by default at the end of the page.";
 
-    /** ID attribute name. */
+    /**
+     * ID attribute name.
+     */
     private static final String ID_ATTRIBUTE_NAME = "id";
 
-    /** CSS Class attribute name. */
+    /**
+     * CSS Class attribute name.
+     */
     private static final String CLASS_ATTRIBUTE_NAME = "class";
 
-    /** Prefix for the ID of the reference link to the footnote. */
+    /**
+     * Prefix for the ID of the reference link to the footnote.
+     */
     private static final String FOOTNOTE_ID_PREFIX = "x_footnote_";
 
-    /** Prefix for the ID of the footnote. */
+    /**
+     * Prefix for the ID of the footnote.
+     */
     private static final String FOOTNOTE_REFERENCE_ID_PREFIX = "x_footnote_ref_";
 
-    /** Class name for the reference to the footnote. */
+    /**
+     * Class name for the reference to the footnote.
+     */
     private static final String FOOTNOTE_REF_CLASS_NAME = "footnoteRef";
 
     /**

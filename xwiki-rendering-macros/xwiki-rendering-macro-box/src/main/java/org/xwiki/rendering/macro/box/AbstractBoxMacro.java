@@ -59,7 +59,9 @@ public abstract class AbstractBoxMacro<P extends BoxMacroParameters> extends Abs
      */
     public static final String CONTENT_MISSING_ERROR = "The required content is missing.";
 
-    /** CSS Class attribute name. */
+    /**
+     * CSS Class attribute name.
+     */
     private static final String CLASS_ATTRIBUTE_NAME = "class";
 
     /**
