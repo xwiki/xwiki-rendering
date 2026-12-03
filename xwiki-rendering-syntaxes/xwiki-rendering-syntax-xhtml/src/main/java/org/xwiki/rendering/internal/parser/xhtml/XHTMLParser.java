@@ -84,12 +84,18 @@ public class XHTMLParser extends AbstractWikiModelParser
     @Named("image")
     private ResourceReferenceParser imageReferenceParser;
 
+    /**
+     * Used by the tag handlers to look up the components they need.
+     */
     @Inject
-    private ComponentManager componentManager;
+    protected ComponentManager componentManager;
 
+    /**
+     * Parses the resource references serialized in the XHTML comments.
+     */
     @Inject
     @Named("xhtmlmarker")
-    private ResourceReferenceParser xhtmlMarkerResourceReferenceParser;
+    protected ResourceReferenceParser xhtmlMarkerResourceReferenceParser;
 
     /**
      * A special factory that create foolproof XML reader that have the following characteristics:
@@ -103,7 +109,7 @@ public class XHTMLParser extends AbstractWikiModelParser
      */
     @Inject
     @Named("xwiki")
-    private XMLReaderFactory xmlReaderFactory;
+    protected XMLReaderFactory xmlReaderFactory;
 
     @Override
     public Syntax getSyntax()
