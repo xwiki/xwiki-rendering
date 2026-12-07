@@ -6,7 +6,7 @@
   "type" : "xwikiGroup",
   "props" : {
     "xwikiParameters" : {
-      "foo" : "bar"
+      "data-foo" : "bar"
     }
   },
   "children" : [ "test" ]
@@ -14,7 +14,7 @@
 .#-----------------------------------------------------
 .expect|xwiki/2.1
 .#-----------------------------------------------------
-(% foo="bar" %)
+(% data-foo="bar" %)
 (((
 test
 )))

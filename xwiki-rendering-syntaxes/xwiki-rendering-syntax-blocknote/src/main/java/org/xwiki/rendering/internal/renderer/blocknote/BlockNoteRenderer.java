@@ -37,6 +37,7 @@ import org.xwiki.rendering.listener.chaining.EmptyBlockChainingListener;
 import org.xwiki.rendering.listener.chaining.ListenerChain;
 import org.xwiki.rendering.renderer.AbstractChainingPrintRenderer;
 import org.xwiki.rendering.wiki.WikiModel;
+import org.xwiki.xml.html.HTMLElementSanitizer;
 
 /**
  * Used to render the XDOM to BlockNote JSON format.
@@ -58,6 +59,9 @@ public class BlockNoteRenderer extends AbstractChainingPrintRenderer implements 
 
     @Inject
     private RenderingConfiguration renderingConfiguration;
+
+    @Inject
+    private HTMLElementSanitizer htmlElementSanitizer;
 
     @Override
     public void initialize() throws InitializationException
@@ -82,7 +86,7 @@ public class BlockNoteRenderer extends AbstractChainingPrintRenderer implements 
         chain.addListener(new ImageChainingListener(chain, wikiModel));
         chain.addListener(
             new InlineContentChainingListener(chain, wikiModel, this.renderingConfiguration, componentManager));
-        chain.addListener(new BlockNoteChainingPrintRenderer(chain));
+        chain.addListener(new BlockNoteChainingPrintRenderer(chain, this.htmlElementSanitizer));
     }
 
     private WikiModel getWikiModel(ComponentManager componentManager)
