@@ -44,6 +44,8 @@ import org.xwiki.rendering.listener.MetaData;
 import org.xwiki.rendering.listener.chaining.ListenerChain;
 import org.xwiki.rendering.listener.reference.ResourceReference;
 import org.xwiki.rendering.renderer.AbstractChainingPrintRenderer;
+import org.xwiki.rendering.renderer.printer.XHTMLWikiPrinter;
+import org.xwiki.xml.html.HTMLElementSanitizer;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -60,6 +62,8 @@ import static org.xwiki.rendering.internal.parser.blocknote.blocks.AbstractBlock
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.AbstractBlockParser.STYLE;
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.AbstractBlockParser.TEXT_ALIGNMENT;
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.AbstractBlockParser.TYPE;
+import static org.xwiki.rendering.internal.parser.blocknote.blocks.ImageBlockParser.IMAGE;
+import static org.xwiki.rendering.internal.parser.blocknote.blocks.LinkBlockParser.LINK;
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.RootBlockParser.ROOT;
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.TextBlockParser.STYLES;
 import static org.xwiki.rendering.internal.parser.blocknote.blocks.TextBlockParser.TEXT;
@@ -85,6 +89,19 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
      */
     private static final Map<Format, String> FORMAT_TO_STYLE;
 
+    /**
+     * The HTML element that carries the parameters of a block, for the block types whose parameters the XHTML renderer
+     * puts on a specific element. The sanitizer allows some attributes only on some elements (for example {@code name}
+     * only on anchors), so the parameters are checked against the element they would be set on.
+     */
+    private static final Map<String, String> BLOCK_ELEMENTS = Map.of(LINK, "a", IMAGE, "img", TEXT, "span");
+
+    /**
+     * The element used to check the parameters of the block types missing from {@link #BLOCK_ELEMENTS}. A generic
+     * element, on which the sanitizer allows only the attributes that are allowed on any element.
+     */
+    private static final String DEFAULT_ELEMENT = "div";
+
     static {
         Map<Format, String> formatToStyle = new LinkedHashMap<>();
         for (Map.Entry<String, Format> entry : TEXT_STYLES.entrySet()) {
@@ -99,6 +116,8 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
 
     private final Context context;
 
+    private final HTMLElementSanitizer htmlElementSanitizer;
+
     /**
      * The object used to parse the style attribute. Explicitly specify the parser to use, since otherwise cssparser
      * overrides the default parser used in the JVM, breaking css4j.
@@ -109,11 +128,13 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
      * Creates a new instance using the provided listener chain.
      * 
      * @param listenerChain the listener chain
+     * @param htmlElementSanitizer the sanitizer used to check the parameters that the editor sets as HTML attributes
      */
-    public BlockNoteChainingPrintRenderer(ListenerChain listenerChain)
+    public BlockNoteChainingPrintRenderer(ListenerChain listenerChain, HTMLElementSanitizer htmlElementSanitizer)
     {
         setListenerChain(listenerChain);
         this.context = new Context(listenerChain);
+        this.htmlElementSanitizer = htmlElementSanitizer;
     }
 
     //
@@ -354,6 +375,7 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
         if (!text.isEmpty() || isEmptyTextBlockNeeded(currentContainerBlockEnded, mergedParameters)) {
             ObjectNode styles = getTextStyles(mergedParameters, formatBlocks);
             JsonNode unknownParameters = styles.path(PARAMETERS);
+            sanitizeParameters(unknownParameters, TEXT);
             if (unknownParameters.size() == 0) {
                 styles.remove(PARAMETERS);
             }
@@ -467,14 +489,52 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
         // Pop the block itself.
         JsonNode block = this.blockNotePath.pop();
 
-        // Remove the property that stores the unknown parameters if there are no unknown parameters.
+        // The parameters are checked only now that the block ended, because the listeners take out of them the ones
+        // that they map to dedicated block properties (e.g. the URL of an embed block).
         JsonNode blockProperties = block.path(PROPS);
         JsonNode blockUnknownParameters = blockProperties.path(PARAMETERS);
+        sanitizeParameters(blockUnknownParameters, block.path(TYPE).asText());
+        // Remove the property that stores the unknown parameters if there are no unknown parameters.
         if (blockUnknownParameters.isObject() && blockUnknownParameters.size() == 0) {
             ((ObjectNode) blockProperties).remove(PARAMETERS);
         }
 
         return block;
+    }
+
+    /**
+     * The editor sets the parameters that it doesn't map to block properties as HTML attributes. Like the XHTML
+     * renderer, keep only the attributes that the HTML sanitizer allows, and prefix the others with
+     * {@link XHTMLWikiPrinter#TRANSLATED_ATTRIBUTE_PREFIX}, which makes them inert while they are kept through
+     * editing (the parser removes the prefix).
+     *
+     * @param parameters the parameters to sanitize, in place
+     * @param blockType the type of the block that holds the parameters
+     */
+    private void sanitizeParameters(JsonNode parameters, String blockType)
+    {
+        if (!(parameters instanceof ObjectNode parametersObject)) {
+            return;
+        }
+
+        String elementName = BLOCK_ELEMENTS.getOrDefault(blockType, DEFAULT_ELEMENT);
+        Map<String, JsonNode> cleanParameters = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonNode> entry : parametersObject.properties()) {
+            String name = entry.getKey();
+            String value = entry.getValue().asText();
+            if (this.htmlElementSanitizer.isAttributeAllowed(elementName, name, value)) {
+                cleanParameters.put(name, entry.getValue());
+            } else {
+                String translatedName = XHTMLWikiPrinter.TRANSLATED_ATTRIBUTE_PREFIX
+                    + XHTMLWikiPrinter.removeInvalidDataAttributeCharacters(name);
+                // Drop the parameter if even its prefixed name isn't allowed (e.g. the sanitizer forbids it).
+                if (this.htmlElementSanitizer.isAttributeAllowed(elementName, translatedName, value)) {
+                    cleanParameters.put(translatedName, entry.getValue());
+                }
+            }
+        }
+        parametersObject.removeAll();
+        parametersObject.setAll(cleanParameters);
     }
 
     private void maybeSimplifyContentArray(JsonNode parent, ArrayNode content)

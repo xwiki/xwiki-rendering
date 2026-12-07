@@ -1,0 +1,62 @@
+.#-------------------------------------------------------------------------------------------------------
+.input|xwiki/2.1
+.# Verify that the parameters that the HTML sanitizer doesn't allow are kept with a prefix that makes them inert,
+.# checking each parameter against the element it is set on (e.g. "name" is allowed only on anchors).
+.#-------------------------------------------------------------------------------------------------------
+(% class="note" onclick="alert(1)" %)
+Some (% style="color:red" onanimationstart="alert(2)" %)styled(%%) text with a [[link>>https://www.xwiki.org||name="anchor" onmouseover="alert(3)"]].
+
+(% name="group" title="javascript:alert(4)" %)(((
+Group
+)))
+.#-----------------------------------------------------
+.expect|blocknote/1.0
+.#-----------------------------------------------------
+[ {
+  "type" : "paragraph",
+  "props" : {
+    "xwikiParameters" : {
+      "class" : "note",
+      "data-xwiki-translated-attribute-onclick" : "alert(1)"
+    }
+  },
+  "content" : [ "Some ", {
+    "type" : "text",
+    "styles" : {
+      "textColor" : "red",
+      "xwikiParameters" : {
+        "data-xwiki-translated-attribute-onanimationstart" : "alert(2)"
+      }
+    },
+    "text" : "styled"
+  }, " text with a ", {
+    "type" : "link",
+    "props" : {
+      "xwikiParameters" : {
+        "name" : "anchor",
+        "data-xwiki-translated-attribute-onmouseover" : "alert(3)"
+      },
+      "xwikiReference" : {
+        "reference" : "https://www.xwiki.org",
+        "type" : "url",
+        "typed" : false,
+        "parameters" : { }
+      }
+    },
+    "content" : "link",
+    "href" : "https://www.xwiki.org"
+  }, "." ]
+}, {
+  "type" : "xwikiGroup",
+  "props" : {
+    "xwikiParameters" : {
+      "data-xwiki-translated-attribute-name" : "group",
+      "title" : "javascript:alert(4)"
+    }
+  },
+  "children" : [ {
+    "type" : "paragraph",
+    "props" : { },
+    "content" : "Group"
+  } ]
+} ]

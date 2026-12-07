@@ -46,6 +46,7 @@ import org.xwiki.rendering.listener.reference.ResourceReference;
 import org.xwiki.rendering.listener.reference.ResourceType;
 import org.xwiki.rendering.parser.ParseException;
 import org.xwiki.rendering.parser.StreamParser;
+import org.xwiki.rendering.renderer.printer.XHTMLWikiPrinter;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -276,7 +277,19 @@ public abstract class AbstractBlockParser implements BlockParser, Disposable
     {
         JsonNode customParameters = properties.path(PARAMETERS);
         if (customParameters.isObject()) {
-            customParameters.forEachEntry((key, value) -> parameters.put(key, value.asText()));
+            customParameters.forEachEntry((key, value) -> {
+                // The renderer prefixes the parameters that the HTML sanitizer doesn't allow, to keep them inert in
+                // the editor. Remove the prefix, unless the parameter is also present without it (as the XHTML parser
+                // does).
+                if (key.startsWith(XHTMLWikiPrinter.TRANSLATED_ATTRIBUTE_PREFIX)) {
+                    String name = key.substring(XHTMLWikiPrinter.TRANSLATED_ATTRIBUTE_PREFIX.length());
+                    if (!customParameters.has(name)) {
+                        parameters.put(name, value.asText());
+                    }
+                } else {
+                    parameters.put(key, value.asText());
+                }
+            });
         }
     }
 

@@ -1,0 +1,47 @@
+.#-------------------------------------------------------------------------------------------------------
+.input|blocknote/1.0
+.# Verify that the prefix of the parameters that the HTML sanitizer doesn't allow is removed when parsing, unless
+.# the parameter is also present without the prefix.
+.#-------------------------------------------------------------------------------------------------------
+[ {
+  "type" : "paragraph",
+  "props" : {
+    "xwikiParameters" : {
+      "class" : "note",
+      "data-xwiki-translated-attribute-onclick" : "alert(1)",
+      "title" : "kept",
+      "data-xwiki-translated-attribute-title" : "dropped"
+    }
+  },
+  "content" : [ "Some ", {
+    "type" : "text",
+    "styles" : {
+      "textColor" : "red",
+      "xwikiParameters" : {
+        "data-xwiki-translated-attribute-onanimationstart" : "alert(2)"
+      }
+    },
+    "text" : "styled"
+  }, " text with a ", {
+    "type" : "link",
+    "props" : {
+      "xwikiParameters" : {
+        "name" : "anchor",
+        "data-xwiki-translated-attribute-onmouseover" : "alert(3)"
+      },
+      "xwikiReference" : {
+        "reference" : "https://www.xwiki.org",
+        "type" : "url",
+        "typed" : false,
+        "parameters" : { }
+      }
+    },
+    "content" : "link",
+    "href" : "https://www.xwiki.org"
+  }, "." ]
+} ]
+.#-----------------------------------------------------
+.expect|xwiki/2.1
+.#-----------------------------------------------------
+(% class="note" onclick="alert(1)" title="kept" %)
+Some (% onanimationstart="alert(2)" style="color:red" %)styled(%%) text with a [[link>>https://www.xwiki.org||name="anchor" onmouseover="alert(3)"]].

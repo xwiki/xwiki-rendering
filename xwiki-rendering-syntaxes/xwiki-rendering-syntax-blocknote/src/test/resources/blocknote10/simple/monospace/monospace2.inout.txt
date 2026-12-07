@@ -5,7 +5,7 @@
     "type" : "text",
     "styles" : {
       "xwikiParameters" : {
-        "a" : "b"
+        "data-xwiki-translated-attribute-a" : "b"
       },
       "code" : true
     },
