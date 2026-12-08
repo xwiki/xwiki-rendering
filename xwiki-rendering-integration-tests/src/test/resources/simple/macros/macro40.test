@@ -1,0 +1,34 @@
+.runTransformations
+.#-----------------------------------------------------
+.input|xwiki/2.0
+.# Test a macro which can be edited inline, in a group in a table cell and in a list item.
+.#-----------------------------------------------------
+|(((
+{{testinlineeditingmacro}}
+Cell content
+{{/testinlineeditingmacro}}
+)))
+
+* (((
+{{testinlineeditingmacro}}
+Item content
+{{/testinlineeditingmacro}}
+)))
+.#-----------------------------------------------------
+.expect|annotatedxhtml/1.0
+.#-----------------------------------------------------
+<table><tr><td><div><!--startmacro:testinlineeditingmacro|-||-|Cell content--><div data-xwiki-non-generated-content="java.util.List&lt;org.xwiki.rendering.block.Block&gt;" class="xwiki-metadata-container"><p>Cell content</p></div><!--stopmacro--></div></td></tr></table><ul><li><div><!--startmacro:testinlineeditingmacro|-||-|Item content--><div data-xwiki-non-generated-content="java.util.List&lt;org.xwiki.rendering.block.Block&gt;" class="xwiki-metadata-container"><p>Item content</p></div><!--stopmacro--></div></li></ul>
+.#-----------------------------------------------------
+.expect|xwiki/2.0
+.#-----------------------------------------------------
+|(((
+{{testinlineeditingmacro}}
+Cell content
+{{/testinlineeditingmacro}}
+)))
+
+* (((
+{{testinlineeditingmacro}}
+Item content
+{{/testinlineeditingmacro}}
+)))

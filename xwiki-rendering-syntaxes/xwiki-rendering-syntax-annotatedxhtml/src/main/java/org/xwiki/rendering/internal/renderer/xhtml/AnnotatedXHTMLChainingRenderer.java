@@ -95,12 +95,12 @@ public class AnnotatedXHTMLChainingRenderer extends XHTMLChainingRenderer
     @Override
     public void beginMetaData(MetaData metadata)
     {
-        this.metaDataRenderer.beginRender(getXHTMLWikiPrinter(), getBlockState().isInLine(), metadata);
+        this.metaDataRenderer.beginRender(getXHTMLWikiPrinter(), getBlockState().isInInlineContent(), metadata);
     }
 
     @Override
     public void endMetaData(MetaData metadata)
     {
-        this.metaDataRenderer.endRender(getXHTMLWikiPrinter(), getBlockState().isInLine());
+        this.metaDataRenderer.endRender(getXHTMLWikiPrinter(), getBlockState().isInInlineContent());
     }
 }
