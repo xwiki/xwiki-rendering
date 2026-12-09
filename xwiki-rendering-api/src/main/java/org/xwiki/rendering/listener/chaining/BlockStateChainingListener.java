@@ -31,6 +31,7 @@ import org.xwiki.rendering.listener.ListType;
 import org.xwiki.rendering.listener.MetaData;
 import org.xwiki.rendering.listener.reference.ResourceReference;
 import org.xwiki.rendering.syntax.Syntax;
+import org.xwiki.stability.Unstable;
 
 /**
  * Indicates block element for which we are inside and previous blocks.
@@ -195,6 +196,11 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
 
     private int inlineDepth;
 
+    /**
+     * The inline depth at the start of each enclosing group, innermost first.
+     */
+    private final Deque<Integer> groupInlineDepths = new ArrayDeque<>();
+
     private boolean isInParagraph;
 
     private boolean isInHeader;
@@ -257,6 +263,18 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
     public boolean isInLine()
     {
         return getInlineDepth() > 0;
+    }
+
+    /**
+     * @return {@code true} if we are currently in inline content; unlike {@link #isInLine()}, this is {@code false} in
+     *     a group inside an inline element (for example a table cell), since a group holds block content
+     * @since 18.10.1
+     */
+    @Unstable
+    public boolean isInInlineContent()
+    {
+        int groupStartInlineDepth = this.groupInlineDepths.isEmpty() ? 0 : this.groupInlineDepths.peek();
+        return getInlineDepth() > groupStartInlineDepth;
     }
 
     /**
@@ -599,7 +617,14 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
     @Override
     public void beginGroup(Map<String, String> parameters)
     {
+        int stackingDepth = getListenerChain().getStackingDepth();
+
         super.beginGroup(parameters);
+
+        // Skip a group handled by new instances of the stackable listeners: this instance won't receive its end.
+        if (getListenerChain().getStackingDepth() == stackingDepth) {
+            this.groupInlineDepths.push(this.inlineDepth);
+        }
 
         this.eventStack.push(Event.GROUP);
     }
@@ -869,6 +894,10 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
         removeEventFromStack(Event.GROUP);
 
         super.endGroup(parameters);
+
+        if (!this.groupInlineDepths.isEmpty()) {
+            this.groupInlineDepths.pop();
+        }
 
         this.previousEvent = Event.GROUP;
     }

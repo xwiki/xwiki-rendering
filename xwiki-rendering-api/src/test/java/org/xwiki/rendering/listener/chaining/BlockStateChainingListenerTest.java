@@ -25,6 +25,7 @@ import java.util.Map;
 
 import org.apache.commons.text.CaseUtils;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -40,6 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -253,5 +255,45 @@ class BlockStateChainingListenerTest
         for (int i = 0; i < 2; ++i) {
             assertEquals(expectedMessage, this.logCaptureExtension.getLogEvent(i).getMessage());
         }
+    }
+
+    @Test
+    void isInInlineContentInGroup()
+    {
+        this.listener.beginDocument(MetaData.EMPTY);
+        assertFalse(this.listener.isInInlineContent());
+
+        this.listener.beginTable(Listener.EMPTY_PARAMETERS);
+        this.listener.beginTableRow(Listener.EMPTY_PARAMETERS);
+        this.listener.beginTableCell(Listener.EMPTY_PARAMETERS);
+        assertTrue(this.listener.isInInlineContent());
+
+        // A group holds block content, even in a table cell.
+        this.listener.beginGroup(Listener.EMPTY_PARAMETERS);
+        assertFalse(this.listener.isInInlineContent());
+        assertTrue(this.listener.isInLine());
+
+        this.listener.beginParagraph(Listener.EMPTY_PARAMETERS);
+        assertTrue(this.listener.isInInlineContent());
+        this.listener.endParagraph(Listener.EMPTY_PARAMETERS);
+        assertFalse(this.listener.isInInlineContent());
+
+        this.listener.endGroup(Listener.EMPTY_PARAMETERS);
+        assertTrue(this.listener.isInInlineContent());
+
+        this.listener.endTableCell(Listener.EMPTY_PARAMETERS);
+        this.listener.endTableRow(Listener.EMPTY_PARAMETERS);
+        this.listener.endTable(Listener.EMPTY_PARAMETERS);
+        assertFalse(this.listener.isInInlineContent());
+
+        // A group in a paragraph.
+        this.listener.beginParagraph(Listener.EMPTY_PARAMETERS);
+        this.listener.beginGroup(Listener.EMPTY_PARAMETERS);
+        assertFalse(this.listener.isInInlineContent());
+        this.listener.endGroup(Listener.EMPTY_PARAMETERS);
+        assertTrue(this.listener.isInInlineContent());
+        this.listener.endParagraph(Listener.EMPTY_PARAMETERS);
+
+        this.listener.endDocument(MetaData.EMPTY);
     }
 }
