@@ -31,6 +31,7 @@ import org.xwiki.rendering.listener.ListType;
 import org.xwiki.rendering.listener.MetaData;
 import org.xwiki.rendering.listener.reference.ResourceReference;
 import org.xwiki.rendering.syntax.Syntax;
+import org.xwiki.stability.Unstable;
 
 /**
  * Indicates block element for which we are inside and previous blocks.
@@ -269,6 +270,7 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
      *     a group inside an inline element (for example a table cell), since a group holds block content
      * @since 18.10.1
      */
+    @Unstable
     public boolean isInInlineContent()
     {
         int groupStartInlineDepth = this.groupInlineDepths.isEmpty() ? 0 : this.groupInlineDepths.peek();
