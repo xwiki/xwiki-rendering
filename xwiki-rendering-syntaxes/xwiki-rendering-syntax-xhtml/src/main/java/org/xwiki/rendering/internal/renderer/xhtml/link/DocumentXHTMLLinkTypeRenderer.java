@@ -22,7 +22,7 @@ package org.xwiki.rendering.internal.renderer.xhtml.link;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;

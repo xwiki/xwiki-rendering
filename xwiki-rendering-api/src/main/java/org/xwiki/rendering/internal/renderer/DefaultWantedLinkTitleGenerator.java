@@ -19,7 +19,7 @@
  */
 package org.xwiki.rendering.internal.renderer;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 import org.xwiki.component.annotation.Component;
 import org.xwiki.rendering.internal.renderer.reference.link.WantedLinkTitleGenerator;
