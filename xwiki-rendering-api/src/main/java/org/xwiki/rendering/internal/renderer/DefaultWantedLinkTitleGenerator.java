@@ -26,11 +26,12 @@ import org.xwiki.rendering.internal.renderer.reference.link.WantedLinkTitleGener
 import org.xwiki.rendering.listener.reference.ResourceReference;
 
 /**
- * Generates the title of a wanted link from the reference itself, in English and without translating it.
+ * Generates no title for a wanted link, so that the rendering running on its own does not add an untranslated
+ * attribute to every wanted link it renders.
  * <p>
- * This is a fallback for when the rendering runs on its own. Wherever a better implementation can be registered
- * it should be: XWikiDocumentWantedLinkTitleGenerator in xwiki-platform, for example, names the document and
- * translates the title.
+ * An implementation able to produce a translated title should be registered wherever one is available:
+ * XWikiDocumentWantedLinkTitleGenerator in xwiki-platform, for example, names the document and translates the
+ * title.
  *
  * @version $Id$
  * @since 18.10.0RC1
@@ -39,11 +40,9 @@ import org.xwiki.rendering.listener.reference.ResourceReference;
 @Singleton
 public class DefaultWantedLinkTitleGenerator implements WantedLinkTitleGenerator
 {
-    private static final String DEFAULT_TITLE = "Create resource: %s";
-
     @Override
     public String generateWantedLinkTitle(ResourceReference reference)
     {
-        return String.format(DEFAULT_TITLE, reference.getReference());
+        return null;
     }
 }

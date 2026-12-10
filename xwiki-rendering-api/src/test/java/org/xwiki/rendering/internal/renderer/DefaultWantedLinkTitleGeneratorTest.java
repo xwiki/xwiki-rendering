@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.xwiki.rendering.listener.reference.DocumentResourceReference;
 import org.xwiki.rendering.listener.reference.ResourceReference;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Unit tests for {@link DefaultWantedLinkTitleGenerator}.
@@ -35,18 +35,10 @@ class DefaultWantedLinkTitleGeneratorTest
     private final DefaultWantedLinkTitleGenerator generator = new DefaultWantedLinkTitleGenerator();
 
     @Test
-    void generateWantedLinkTitleUsesTheReference()
+    void generateWantedLinkTitleReturnsNoTitle()
     {
         ResourceReference reference = new DocumentResourceReference("Space.WantedPage");
 
-        assertEquals("Create resource: Space.WantedPage", this.generator.generateWantedLinkTitle(reference));
-    }
-
-    @Test
-    void generateWantedLinkTitleOnEmptyReference()
-    {
-        ResourceReference reference = new DocumentResourceReference("");
-
-        assertEquals("Create resource: ", this.generator.generateWantedLinkTitle(reference));
+        assertNull(this.generator.generateWantedLinkTitle(reference));
     }
 }
