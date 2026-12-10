@@ -60,6 +60,18 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
 
     private static final String NAME_ATTRIBUTE = "name";
 
+    private static final String TITLE_ATTRIBUTE = "title";
+
+    /**
+     * The class the renderer sets on the span wrapping a wanted link whose title it generated.
+     */
+    private static final String GENERATED_TITLE_CLASS = "wikigeneratedlinktitle";
+
+    /**
+     * The name of the element wrapping a rendered link.
+     */
+    private static final String SPAN_ELEMENT = "span";
+
     private WikiModelStreamParser parser;
 
     /**
@@ -99,7 +111,7 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
                 context.getTagStack().setStackParameter(IS_FREE_STANDING_LINK, Boolean.TRUE);
             } else {
                 context.getTagStack().setStackParameter(LINK_PARAMETERS,
-                    removeMeaningfulParameters(context.getParams()));
+                    removeGeneratedTitle(context, removeMeaningfulParameters(context.getParams())));
             }
 
             setAccumulateContent(false);
@@ -158,14 +170,36 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
 
                 ResourceReference resourceReference = computeResourceReference(ref.getValue());
 
-                XWikiWikiReference reference =
-                    new XWikiWikiReference(resourceReference, label, removeMeaningfulParameters(parameters), false);
+                XWikiWikiReference reference = new XWikiWikiReference(resourceReference, label,
+                    removeGeneratedTitle(context, removeMeaningfulParameters(parameters)), false);
 
                 context.getScannerContext().onReference(reference);
             }
         } else {
             super.end(context);
         }
+    }
+
+    /**
+     * Drops the title the renderer generated for a wanted link so that it is not turned into a link parameter, which
+     * would write it back into the wiki source on a round trip. An authored title is kept: only a link wrapped in a
+     * span marked as having a generated title loses its title.
+     *
+     * @param context the tag context of the anchor being parsed
+     * @param parameters the parameters gathered from the anchor
+     * @return the parameters without the generated title
+     * @since 18.10.0RC1
+     */
+    private WikiParameters removeGeneratedTitle(TagContext context, WikiParameters parameters)
+    {
+        WikiParameters result = parameters;
+        TagContext parent = context.getParentContext();
+        if (parent != null && SPAN_ELEMENT.equalsIgnoreCase(parent.getName())
+            && containsClass(parent.getParams(), GENERATED_TITLE_CLASS))
+        {
+            result = result.remove(TITLE_ATTRIBUTE);
+        }
+        return result;
     }
 
     /**
