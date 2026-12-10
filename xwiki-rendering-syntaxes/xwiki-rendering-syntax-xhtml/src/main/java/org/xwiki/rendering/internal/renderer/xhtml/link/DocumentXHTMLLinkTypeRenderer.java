@@ -54,6 +54,16 @@ public class DocumentXHTMLLinkTypeRenderer extends AbstractXHTMLLinkTypeRenderer
      */
     private static final String WIKILINK = "wikilink";
 
+    /**
+     * The class of the span wrapping a link to a document that does not exist.
+     */
+    private static final String WANTED_LINK_CLASS = "wikicreatelink";
+
+    /**
+     * The class marking a wanted link whose title was generated rather than authored.
+     */
+    private static final String GENERATED_TITLE_CLASS = "wikigeneratedlinktitle";
+
     @Inject
     private Logger logger;
 
@@ -170,15 +180,35 @@ public class DocumentXHTMLLinkTypeRenderer extends AbstractXHTMLLinkTypeRenderer
             spanAttributes.put(CLASS, WIKILINK);
             anchorAttributes.put(XHTMLLinkRenderer.HREF, this.wikiModel.getDocumentViewURL(reference));
         } else {
-            // The wiki document doesn't exist. The title goes on the anchor and not on the span because the
-            // accessible description of a link is only computed from the link element itself.
-            spanAttributes.put(CLASS, "wikicreatelink");
+            // The wiki document doesn't exist.
+            spanAttributes.put(CLASS, WANTED_LINK_CLASS);
             anchorAttributes.put(XHTMLLinkRenderer.HREF, this.wikiModel.getDocumentEditURL(reference));
-            anchorAttributes.put(TITLE, computeWantedLinkTitle(reference));
+            if (!parameters.containsKey(TITLE)) {
+                addGeneratedTitle(reference, spanAttributes, anchorAttributes);
+            }
         }
 
         getXHTMLWikiPrinter().printXMLStartElement(SPAN, spanAttributes);
         getXHTMLWikiPrinter().printXMLStartElement(XHTMLLinkRenderer.ANCHOR, anchorAttributes);
+    }
+
+    /**
+     * Add the generated title of a wanted link, if any. The title goes on the anchor and not on the span because the
+     * accessible description of a link is only computed from the link element itself. The span is marked so that the
+     * XHTML parser can tell this title from an authored one and drop it.
+     *
+     * @param reference the reference to the wanted link
+     * @param spanAttributes the attributes of the span wrapping the link
+     * @param anchorAttributes the attributes of the anchor
+     */
+    private void addGeneratedTitle(ResourceReference reference, Map<String, String> spanAttributes,
+        Map<String, String> anchorAttributes)
+    {
+        String title = computeWantedLinkTitle(reference);
+        if (title != null) {
+            spanAttributes.put(CLASS, WANTED_LINK_CLASS + ' ' + GENERATED_TITLE_CLASS);
+            anchorAttributes.put(TITLE, title);
+        }
     }
 
     /**

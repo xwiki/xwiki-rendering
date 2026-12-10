@@ -20,6 +20,7 @@
 package org.xwiki.rendering.internal.renderer.xhtml.link;
 
 import java.util.Collections;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -95,7 +96,7 @@ class DocumentXHTMLLinkTypeRendererTest
 
         this.renderer.beginLink(reference, false, Collections.emptyMap());
 
-        assertEquals("<span class=\"wikicreatelink\">"
+        assertEquals("<span class=\"wikicreatelink wikigeneratedlinktitle\">"
             + "<a href=\"/edit/Space/WantedPage\" title=\"Create resource: WantedPage\">",
             this.printer.toString());
     }
@@ -113,9 +114,35 @@ class DocumentXHTMLLinkTypeRendererTest
 
         this.renderer.beginLink(reference, false, Collections.emptyMap());
 
-        assertEquals("<span class=\"wikicreatelink\">"
+        assertEquals("<span class=\"wikicreatelink wikigeneratedlinktitle\">"
             + "<a href=\"/edit/Space/WantedPage\" title=\"Cr\u00e9er la page WantedPage\">",
             this.printer.toString());
         verifyNoInteractions(this.defaultTitleGenerator);
+    }
+
+    @Test
+    void beginLinkOnWantedLinkKeepsTheAuthoredTitle()
+    {
+        ResourceReference reference = new DocumentResourceReference("Space.WantedPage");
+        when(this.wikiModel.isDocumentAvailable(reference)).thenReturn(false);
+        when(this.wikiModel.getDocumentEditURL(reference)).thenReturn("/edit/Space/WantedPage");
+
+        this.renderer.beginLink(reference, false, Map.of("title", "My tooltip"));
+
+        assertEquals("<span class=\"wikicreatelink\"><a title=\"My tooltip\" href=\"/edit/Space/WantedPage\">",
+            this.printer.toString());
+        verifyNoInteractions(this.defaultTitleGenerator);
+    }
+
+    @Test
+    void beginLinkOnWantedLinkWithoutGeneratedTitle()
+    {
+        ResourceReference reference = new DocumentResourceReference("Space.WantedPage");
+        when(this.wikiModel.isDocumentAvailable(reference)).thenReturn(false);
+        when(this.wikiModel.getDocumentEditURL(reference)).thenReturn("/edit/Space/WantedPage");
+
+        this.renderer.beginLink(reference, false, Collections.emptyMap());
+
+        assertEquals("<span class=\"wikicreatelink\"><a href=\"/edit/Space/WantedPage\">", this.printer.toString());
     }
 }

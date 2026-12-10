@@ -63,9 +63,9 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
     private static final String TITLE_ATTRIBUTE = "title";
 
     /**
-     * The class the renderer sets on the span wrapping a link to a page that does not exist.
+     * The class the renderer sets on the span wrapping a wanted link whose title it generated.
      */
-    private static final String WANTED_LINK_CLASS = "wikicreatelink";
+    private static final String GENERATED_TITLE_CLASS = "wikigeneratedlinktitle";
 
     /**
      * The name of the element wrapping a rendered link.
@@ -181,9 +181,9 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
     }
 
     /**
-     * Drops the title of a wanted link so that it is not turned into a link parameter. The renderer puts that title
-     * on the anchor rather than on the wrapping span so that it reaches the accessible description of the link, and
-     * it is generated rather than authored, so keeping it would write it back into the wiki source on a round trip.
+     * Drops the title the renderer generated for a wanted link so that it is not turned into a link parameter, which
+     * would write it back into the wiki source on a round trip. An authored title is kept: only a link wrapped in a
+     * span marked as having a generated title loses its title.
      *
      * @param context the tag context of the anchor being parsed
      * @param parameters the parameters gathered from the anchor
@@ -195,7 +195,7 @@ public class XWikiReferenceTagHandler extends ReferenceTagHandler implements XWi
         WikiParameters result = parameters;
         TagContext parent = context.getParentContext();
         if (parent != null && SPAN_ELEMENT.equalsIgnoreCase(parent.getName())
-            && containsClass(parent.getParams(), WANTED_LINK_CLASS))
+            && containsClass(parent.getParams(), GENERATED_TITLE_CLASS))
         {
             result = result.remove(TITLE_ATTRIBUTE);
         }
