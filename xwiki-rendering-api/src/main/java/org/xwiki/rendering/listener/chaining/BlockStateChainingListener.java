@@ -268,7 +268,8 @@ public class BlockStateChainingListener extends AbstractChainingListener impleme
     /**
      * @return {@code true} if we are currently in inline content; unlike {@link #isInLine()}, this is {@code false} in
      *     a group inside an inline element (for example a table cell), since a group holds block content
-     * @since 18.10.1
+     * @since 19.0.0RC1
+     * @since 18.10.2
      */
     @Unstable
     public boolean isInInlineContent()
