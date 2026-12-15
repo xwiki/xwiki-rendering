@@ -103,10 +103,12 @@ public class MacroChainingListener extends AbstractChainingListener
         } else if (id.startsWith(EMBED_MACRO_PREFIX)) {
             beginEmbedBlock(id.substring(EMBED_MACRO_PREFIX.length()), inline);
         } else {
-            ObjectNode macro =
-                this.context.getBlockNoteState().beginBlock(inline ? INLINE_MACRO : MACRO, true, false, false, !inline);
-            ObjectNode macroProperties = (ObjectNode) macro.path(PROPS);
-            macroProperties.remove(AbstractBlockParser.PARAMETERS);
+            // The macro parameters are not block parameters: they are passed unchanged in the macro call. In
+            // particular, a macro parameter named "style" is not necessarily CSS (e.g. the mention macro's display
+            // style), so we must not map it to block properties.
+            ObjectNode macro = this.context.getBlockNoteState().beginBlock(inline ? INLINE_MACRO : MACRO, false,
+                false, false, !inline);
+            ObjectNode macroProperties = macro.putObject(PROPS);
             macroProperties.set(CALL, getMacroCall(id, parameters, content));
             ArrayNode output = this.context.getBlockNoteState().getObjectMapper().createArrayNode();
             macroProperties.set("output", output);

@@ -86,7 +86,7 @@ public class BlockNoteRenderer extends AbstractChainingPrintRenderer implements 
         chain.addListener(new ImageChainingListener(chain, wikiModel));
         chain.addListener(
             new InlineContentChainingListener(chain, wikiModel, this.renderingConfiguration, componentManager));
-        chain.addListener(new BlockNoteChainingPrintRenderer(chain, this.htmlElementSanitizer));
+        chain.addListener(new BlockNoteChainingPrintRenderer(chain, this.htmlElementSanitizer, this.logger));
     }
 
     private WikiModel getWikiModel(ComponentManager componentManager)

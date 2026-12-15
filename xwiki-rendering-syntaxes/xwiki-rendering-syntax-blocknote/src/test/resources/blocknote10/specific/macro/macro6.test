@@ -1,0 +1,43 @@
+.#-------------------------------------------------------------------------------------------------------
+.input|xwiki/2.1
+.# Verify that a macro parameter named "style" is passed unchanged in the macro call, without being parsed as
+.# CSS, whether it is CSS (box macro) or not (the display style of the mention macro).
+.#-------------------------------------------------------------------------------------------------------
+Hello {{mention reference="XWiki.Alice" style="FULL_NAME" anchor="XWiki-Alice-abc123"/}}!
+
+{{box style="text-align:center;color:red"}}
+content
+{{/box}}
+.#-----------------------------------------------------
+.expect|blocknote/1.0
+.#-----------------------------------------------------
+[ {
+  "type" : "paragraph",
+  "props" : { },
+  "content" : [ "Hello ", {
+    "type" : "xwikiInlineMacro",
+    "props" : {
+      "call" : {
+        "name" : "mention",
+        "parameters" : {
+          "reference" : "XWiki.Alice",
+          "style" : "FULL_NAME",
+          "anchor" : "XWiki-Alice-abc123"
+        }
+      },
+      "output" : [ ]
+    }
+  }, "!" ]
+}, {
+  "type" : "xwikiMacroBlock",
+  "props" : {
+    "call" : {
+      "name" : "box",
+      "parameters" : {
+        "style" : "text-align:center;color:red"
+      },
+      "content" : "content"
+    },
+    "output" : [ ]
+  }
+} ]
