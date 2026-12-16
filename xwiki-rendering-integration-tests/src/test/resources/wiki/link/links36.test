@@ -1,0 +1,31 @@
+.#-----------------------------------------------------
+.input|xwiki/2.0
+.# Verify that an authored title on a wanted link is kept.
+.#-----------------------------------------------------
+[[label>>Space.UnknownPage||title="My tooltip"]]
+.#-----------------------------------------------------
+.expect|event/1.0
+.#-----------------------------------------------------
+beginDocument
+beginParagraph
+beginLink [Typed = [false] Type = [doc] Reference = [Space.UnknownPage]] [false] [[title]=[My tooltip]]
+onWord [label]
+endLink [Typed = [false] Type = [doc] Reference = [Space.UnknownPage]] [false] [[title]=[My tooltip]]
+endParagraph
+endDocument
+.#-----------------------------------------------------
+.expect|xhtml/1.0
+.#-----------------------------------------------------
+<p><span class="wikicreatelink"><a title="My tooltip" href="editurl">label</a></span></p>
+.#-----------------------------------------------------
+.expect|annotatedxhtml/1.0
+.#-----------------------------------------------------
+<p><!--startwikilink:false|-|doc|-|Space.UnknownPage--><span class="wikicreatelink"><a title="My tooltip" href="editurl">label</a></span><!--stopwikilink--></p>
+.#-----------------------------------------------------
+.expect|xwiki/2.0
+.#-----------------------------------------------------
+[[label>>Space.UnknownPage||title="My tooltip"]]
+.#-----------------------------------------------------
+.input|xhtml/1.0
+.#-----------------------------------------------------
+<p><!--startwikilink:false|-|doc|-|Space.UnknownPage--><span class="wikicreatelink"><a title="My tooltip" href="editurl">label</a></span><!--stopwikilink--></p>
