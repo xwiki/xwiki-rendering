@@ -25,6 +25,7 @@ import java.util.Optional;
 
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xwiki.component.manager.ComponentLookupException;
 import org.xwiki.component.manager.ComponentManager;
 import org.xwiki.rendering.blocknote.BlockNoteMacroConverter;
@@ -66,25 +67,23 @@ public class MacroChainingListener extends AbstractChainingListener
 
     private static final String SHOW_PREVIEW = "showPreview";
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(MacroChainingListener.class);
+
     private final Context context;
 
     private final ComponentManager componentManager;
-
-    private final Logger logger;
 
     /**
      * Creates a new instance using the provided listener chain.
      * 
      * @param listenerChain the listener chain
      * @param componentManager the component manager used to look up the macro converters
-     * @param logger the logger used to report macro conversion failures
      */
-    public MacroChainingListener(ListenerChain listenerChain, ComponentManager componentManager, Logger logger)
+    public MacroChainingListener(ListenerChain listenerChain, ComponentManager componentManager)
     {
         setListenerChain(listenerChain);
         this.context = new Context(listenerChain);
         this.componentManager = componentManager;
-        this.logger = logger;
     }
 
     @Override
@@ -103,10 +102,12 @@ public class MacroChainingListener extends AbstractChainingListener
         } else if (id.startsWith(EMBED_MACRO_PREFIX)) {
             beginEmbedBlock(id.substring(EMBED_MACRO_PREFIX.length()), inline);
         } else {
-            ObjectNode macro =
-                this.context.getBlockNoteState().beginBlock(inline ? INLINE_MACRO : MACRO, true, false, false, !inline);
-            ObjectNode macroProperties = (ObjectNode) macro.path(PROPS);
-            macroProperties.remove(AbstractBlockParser.PARAMETERS);
+            // The macro parameters are not block parameters: they are passed unchanged in the macro call. In
+            // particular, a macro parameter named "style" is not necessarily CSS (e.g. the mention macro's display
+            // style), so we must not map it to block properties.
+            ObjectNode macro = this.context.getBlockNoteState().beginBlock(inline ? INLINE_MACRO : MACRO, false,
+                false, false, !inline);
+            ObjectNode macroProperties = macro.putObject(PROPS);
             macroProperties.set(CALL, getMacroCall(id, parameters, content));
             ArrayNode output = this.context.getBlockNoteState().getObjectMapper().createArrayNode();
             macroProperties.set("output", output);
@@ -184,7 +185,7 @@ public class MacroChainingListener extends AbstractChainingListener
                 block = this.componentManager.<BlockNoteMacroConverter>getInstance(BlockNoteMacroConverter.class,
                     macroId).toBlock(macroBlock);
             } catch (ComponentLookupException e) {
-                this.logger.warn("Failed to look up the BlockNote converter for macro [{}]. Root cause is [{}].",
+                LOGGER.warn("Failed to look up the BlockNote converter for macro [{}]. Root cause is [{}].",
                     macroId, ExceptionUtils.getRootCauseMessage(e));
             }
         }
