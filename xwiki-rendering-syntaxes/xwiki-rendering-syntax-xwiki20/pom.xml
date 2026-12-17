@@ -80,6 +80,49 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20ImageReferenceParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20ImageReferenceParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20ImageReferenceParserTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20ImageReferenceParserTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20LinkReferenceParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20LinkReferenceParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20LinkReferenceParserTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20LinkReferenceParserTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20Parser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki20/XWiki20Parser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/AbstractXWikiSyntaxRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/AbstractXWikiSyntaxRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/XWikiSyntaxRendererFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/DocumentReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/DocumentReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/InterWikiReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/InterWikiReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/SpaceReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/SpaceReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWiki20ResourceReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWiki20ResourceReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWikiSyntaxImageReferenceSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWikiSyntaxImageReferenceSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWikiSyntaxLinkReferenceSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki20/reference/XWikiSyntaxLinkReferenceSerializer$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 </project>

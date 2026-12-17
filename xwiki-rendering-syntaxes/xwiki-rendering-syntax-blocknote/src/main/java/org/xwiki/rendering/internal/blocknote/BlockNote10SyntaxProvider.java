@@ -29,6 +29,7 @@ import javax.inject.Singleton;
 import org.xwiki.component.annotation.Component;
 import org.xwiki.rendering.syntax.Syntax;
 import org.xwiki.rendering.syntax.SyntaxType;
+import org.xwiki.stability.SuppressForbidden;
 
 /**
  * Register the {@code blocknote/1.0} syntax supported by this module.
@@ -36,6 +37,8 @@ import org.xwiki.rendering.syntax.SyntaxType;
  * @version $Id$
  * @since 18.6.0RC1
  */
+// Syntax providers use the javax.inject.Provider<List<Syntax>> component role, see SyntaxRegistryListener.
+@SuppressForbidden
 @Component
 @Named("blocknote/1.0")
 @Singleton

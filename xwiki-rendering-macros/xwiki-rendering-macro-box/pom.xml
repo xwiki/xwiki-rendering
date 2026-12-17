@@ -39,4 +39,31 @@
       org.xwiki.rendering.macro.Macro/box
     </xwiki.extension.components>
   </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/macro/box/DefaultBoxMacro.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/box/DefaultBoxMacro$*.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/AbstractBoxMacro.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/AbstractBoxMacro$*.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/CustomBoxMacro.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/CustomBoxMacro$*.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/MandatoryContentBoxMacro.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/MandatoryContentBoxMacro$*.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/TestBoxMacro.class</exclude>
+                <exclude>org/xwiki/rendering/macro/box/TestBoxMacro$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

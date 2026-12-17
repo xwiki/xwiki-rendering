@@ -68,4 +68,35 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultHTTPChecker.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultHTTPChecker$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkCheckerThread.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkCheckerThread$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkCheckerTransformationConfiguration.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkCheckerTransformationConfiguration$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkStateManager.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/DefaultLinkStateManager$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/LinkCheckerThreadTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/LinkCheckerThreadTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/LinkCheckerTransformation.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/linkchecker/LinkCheckerTransformation$*.class</exclude>
+                <exclude>org/xwiki/rendering/transformation/linkchecker/script/LinkCheckerScriptService.class</exclude>
+                <exclude>org/xwiki/rendering/transformation/linkchecker/script/LinkCheckerScriptService$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
