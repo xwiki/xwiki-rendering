@@ -21,7 +21,9 @@ package org.xwiki.rendering.internal.renderer.blocknote;
 
 import java.io.StringReader;
 
-import org.junit.jupiter.api.BeforeEach;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.xwiki.component.manager.ComponentManager;
@@ -30,6 +32,7 @@ import org.xwiki.rendering.parser.Parser;
 import org.xwiki.rendering.renderer.BlockRenderer;
 import org.xwiki.rendering.renderer.printer.DefaultWikiPrinter;
 import org.xwiki.test.LogLevel;
+import org.xwiki.test.annotation.AfterComponent;
 import org.xwiki.test.annotation.AllComponents;
 import org.xwiki.test.junit5.LogCaptureExtension;
 import org.xwiki.test.junit5.mockito.ComponentTest;
@@ -49,22 +52,29 @@ class BlockNoteRendererTest
     @RegisterExtension
     private LogCaptureExtension logCapture = new LogCaptureExtension(LogLevel.DEBUG);
 
-    @BeforeEach
-    void beforeEach(MockitoComponentManager componentManager) throws Exception
+    @Inject
+    @Named("xwiki/2.1")
+    private Parser parser;
+
+    @Inject
+    @Named("blocknote/1.0")
+    private BlockRenderer renderer;
+
+    @AfterComponent
+    void afterComponent(MockitoComponentManager componentManager) throws Exception
     {
-        // The renderer looks up the context component manager.
+        // The renderer looks up the context component manager when it is initialized, which happens when it is
+        // injected in the test.
         componentManager.registerComponent(ComponentManager.class, "context", componentManager);
     }
 
     @Test
-    void renderInvalidStyle(MockitoComponentManager componentManager) throws Exception
+    void renderInvalidStyle() throws Exception
     {
-        Parser parser = componentManager.getInstance(Parser.class, "xwiki/2.1");
-        XDOM xdom = parser.parse(new StringReader("(% style=\"color:red;invalid\" %)\ntext"));
+        XDOM xdom = this.parser.parse(new StringReader("(% style=\"color:red;invalid\" %)\ntext"));
 
-        BlockRenderer renderer = componentManager.getInstance(BlockRenderer.class, "blocknote/1.0");
         DefaultWikiPrinter printer = new DefaultWikiPrinter();
-        renderer.render(xdom, printer);
+        this.renderer.render(xdom, printer);
 
         // The invalid CSS declaration is skipped, the valid one is kept.
         assertEquals("""

@@ -32,6 +32,7 @@ import java.util.function.Supplier;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.w3c.css.sac.CSSParseException;
 import org.w3c.css.sac.ErrorHandler;
 import org.w3c.css.sac.InputSource;
@@ -105,6 +106,8 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
      */
     private static final String DEFAULT_ELEMENT = "div";
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(BlockNoteChainingPrintRenderer.class);
+
     static {
         Map<Format, String> formatToStyle = new LinkedHashMap<>();
         for (Map.Entry<String, Format> entry : TEXT_STYLES.entrySet()) {
@@ -127,22 +130,17 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
      */
     private final CSSOMParser cssParser = new CSSOMParser(new SACParserCSS3());
 
-    private final Logger logger;
-
     /**
      * Creates a new instance using the provided listener chain.
      * 
      * @param listenerChain the listener chain
      * @param htmlElementSanitizer the sanitizer used to check the parameters that the editor sets as HTML attributes
-     * @param logger the logger used to report invalid CSS found in the style parameter
      */
-    public BlockNoteChainingPrintRenderer(ListenerChain listenerChain, HTMLElementSanitizer htmlElementSanitizer,
-        Logger logger)
+    public BlockNoteChainingPrintRenderer(ListenerChain listenerChain, HTMLElementSanitizer htmlElementSanitizer)
     {
         setListenerChain(listenerChain);
         this.context = new Context(listenerChain);
         this.htmlElementSanitizer = htmlElementSanitizer;
-        this.logger = logger;
     }
 
     //
@@ -632,7 +630,7 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
 
         private void log(CSSParseException exception)
         {
-            logger.debug("Invalid CSS in the style parameter [{}] at column [{}]: [{}]", this.style,
+            LOGGER.debug("Invalid CSS in the style parameter [{}] at column [{}]: [{}]", this.style,
                 exception.getColumnNumber(), exception.getMessage());
         }
     }
