@@ -31,6 +31,10 @@ import java.util.function.Supplier;
 
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.w3c.css.sac.CSSParseException;
+import org.w3c.css.sac.ErrorHandler;
 import org.w3c.css.sac.InputSource;
 import org.w3c.dom.css.CSSStyleDeclaration;
 import org.xwiki.rendering.block.Block;
@@ -102,6 +106,8 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
      */
     private static final String DEFAULT_ELEMENT = "div";
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(BlockNoteChainingPrintRenderer.class);
+
     static {
         Map<Format, String> formatToStyle = new LinkedHashMap<>();
         for (Map.Entry<String, Format> entry : TEXT_STYLES.entrySet()) {
@@ -151,6 +157,10 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
     public void endDocument(MetaData metadata)
     {
         JsonNode root = endBlock();
+        if (root == null) {
+            // endBlock() returns null only while plain text rendering is active, which must have ended by now.
+            throw new IllegalStateException("Plain text rendering is still active at the end of the document.");
+        }
         try {
             getPrinter()
                 .print(this.objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(root.get(CHILDREN)));
@@ -330,9 +340,14 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
     {
         ObjectNode properties = this.objectMapper.createObjectNode();
         String unknownStyles = "";
+        String style = parameters.getOrDefault(STYLE, "");
         try {
-            CSSStyleDeclaration cssStyleDeclaration = this.cssParser
-                .parseStyleDeclaration(new InputSource(new StringReader(parameters.getOrDefault(STYLE, ""))));
+            // The default error handler of the CSS parser prints the errors to the standard error output. The style
+            // parameter is written by the user, so invalid CSS is expected: the parser skips the invalid declarations
+            // and we only log them for debugging.
+            this.cssParser.setErrorHandler(new CSSErrorHandler(style));
+            CSSStyleDeclaration cssStyleDeclaration =
+                this.cssParser.parseStyleDeclaration(new InputSource(new StringReader(style)));
             for (Map.Entry<String, String> entry : styleMapping.entrySet()) {
                 String value = cssStyleDeclaration.getPropertyValue(entry.getValue());
                 if (StringUtils.isNotEmpty(value)) {
@@ -581,5 +596,42 @@ public class BlockNoteChainingPrintRenderer extends AbstractChainingPrintRendere
             objectNode.remove("baseReferences");
         }
         return objectNode;
+    }
+
+    /**
+     * Logs the CSS parsing errors at debug level, instead of printing them to the standard error output.
+     */
+    private final class CSSErrorHandler implements ErrorHandler
+    {
+        private final String style;
+
+        CSSErrorHandler(String style)
+        {
+            this.style = style;
+        }
+
+        @Override
+        public void warning(CSSParseException exception)
+        {
+            log(exception);
+        }
+
+        @Override
+        public void error(CSSParseException exception)
+        {
+            log(exception);
+        }
+
+        @Override
+        public void fatalError(CSSParseException exception)
+        {
+            throw exception;
+        }
+
+        private void log(CSSParseException exception)
+        {
+            LOGGER.debug("Invalid CSS in the style parameter [{}] at column [{}]: [{}]", this.style,
+                exception.getColumnNumber(), exception.getMessage());
+        }
     }
 }
