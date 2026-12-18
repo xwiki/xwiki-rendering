@@ -102,6 +102,71 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/XHTMLParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/XHTMLParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/XHTMLParserTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/XHTMLParserTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XHTMLMarkerResourceReferenceParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XHTMLMarkerResourceReferenceParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XHTMLMarkerResourceReferenceParserTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XHTMLMarkerResourceReferenceParserTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XWikiXMLReaderFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xhtml/wikimodel/XWikiXMLReaderFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLMarkerResourceReferenceSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLMarkerResourceReferenceSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRendererFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRendererTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLRendererTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AbstractXHTMLImageTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AbstractXHTMLImageTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AttachmentXHTMLImageTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AttachmentXHTMLImageTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/DataURIXHTMLImageTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/DataURIXHTMLImageTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/DefaultXHTMLImageRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/DefaultXHTMLImageRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/IconXHTMLImageTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/IconXHTMLImageTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/PageAttachmentXHTMLImageTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/PageAttachmentXHTMLImageTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AbstractXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AbstractXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AttachmentXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AttachmentXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/DefaultXHTMLLinkRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/DefaultXHTMLLinkRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/DocumentXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/DocumentXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/InterWikiXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/InterWikiXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/MailtoXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/MailtoXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/PageAttachmentXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/PageAttachmentXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/PathXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/PathXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/SpaceXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/SpaceXHTMLLinkTypeRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/UNCXHTMLLinkTypeRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/UNCXHTMLLinkTypeRenderer$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 </project>

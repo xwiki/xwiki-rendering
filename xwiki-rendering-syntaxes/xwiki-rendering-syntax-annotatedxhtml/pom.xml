@@ -54,4 +54,33 @@
       <type>test-jar</type>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/AnnotatedXHTMLRendererFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLMetaDataRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/XHTMLMetaDataRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AnnotatedXHTMLImageRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/image/AnnotatedXHTMLImageRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AnnotatedXHTMLLinkRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xhtml/link/AnnotatedXHTMLLinkRenderer$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

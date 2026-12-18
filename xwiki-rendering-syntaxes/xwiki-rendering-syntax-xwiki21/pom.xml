@@ -54,4 +54,41 @@
       <type>test-jar</type>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki21/XWiki21Parser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/xwiki21/XWiki21Parser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxBlockRendererTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxBlockRendererTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxMacroContentRoundTripTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxMacroContentRoundTripTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/XWikiSyntaxRendererFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/InterWikiReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/InterWikiReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWiki21ResourceReferenceTypeSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWiki21ResourceReferenceTypeSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWikiSyntaxImageReferenceSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWikiSyntaxImageReferenceSerializer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWikiSyntaxLinkReferenceSerializer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/xwiki21/reference/XWikiSyntaxLinkReferenceSerializer$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
