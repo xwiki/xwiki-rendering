@@ -664,13 +664,15 @@ void header():
 
 void macro(boolean inline):
 {
-   Token start = null;
+   // Only the image of the start token is kept: holding the token itself would keep every following token reachable
+   // through Token#next until the end of the macro, i.e., two objects per character of the macro content.
+   String startImage;
    StringBuilder content = new StringBuilder();
    boolean empty = false;
 }
 {
-   (  ( start = <MACRO_EMPTY> { empty = true; }) 
-    | (start = <MACRO_START> (<MACRO_CONTENT>{content.append(token.image);})* (<MACRO_END>)?)
+   (  ( <MACRO_EMPTY> { startImage = token.image; empty = true; })
+    | (<MACRO_START> { startImage = token.image; } (<MACRO_CONTENT>{content.append(token.image);})* (<MACRO_END>)?)
    )
    {
       {
@@ -678,7 +680,7 @@ void macro(boolean inline):
          if (!empty) {
              c = normalizeMacroContent(content);
          }
-         processMacro(start.image, c, inline);
+         processMacro(startImage, c, inline);
       }
    }
    linesMaybeEmpty()
