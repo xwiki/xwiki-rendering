@@ -1,0 +1,9 @@
+.#-----------------------------------------------------
+.input|xhtml/1.0
+.# Verify that a title generated on a wanted link is not turned into a link parameter.
+.#-----------------------------------------------------
+<p><!--startwikilink:false|-|doc|-|Space.UnknownPage--><span class="wikicreatelink wikigeneratedlinktitle"><a href="editurl" title="Create the page">label</a></span><!--stopwikilink--></p>
+.#-----------------------------------------------------
+.expect|xwiki/2.0
+.#-----------------------------------------------------
+[[label>>Space.UnknownPage]]
