@@ -42,4 +42,29 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/event/Event10SyntaxProviderTest.class</exclude>
+                <exclude>org/xwiki/rendering/internal/event/Event10SyntaxProviderTest$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/event/EventRendererFactory$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

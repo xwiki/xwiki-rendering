@@ -102,6 +102,45 @@
           </classpathDependencyExcludes>
         </configuration>
       </plugin>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroCategoryManager.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroCategoryManager$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroContentParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroContentParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroIdFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroIdFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroManager.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/DefaultMacroManager$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/DefaultMacroWikiContentSourceFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/DefaultMacroWikiContentSourceFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/MacroContentSourceReferenceConverter.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/MacroContentSourceReferenceConverter$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/StringMacroWikiContentSourceFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/macro/source/StringMacroWikiContentSourceFactory$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/DefaultMacroTransformationConfiguration.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/DefaultMacroTransformationConfiguration$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/HTMLRawBlockFilter.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/HTMLRawBlockFilter$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/IsolatedExecutionConfiguration.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/IsolatedExecutionConfiguration$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/MacroTransformation.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/MacroTransformation$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/RawBlockFilterUtils.class</exclude>
+                <exclude>org/xwiki/rendering/internal/transformation/macro/RawBlockFilterUtils$*.class</exclude>
+                <exclude>org/xwiki/rendering/macro/AbstractMacro.class</exclude>
+                <exclude>org/xwiki/rendering/macro/AbstractMacro$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 </project>

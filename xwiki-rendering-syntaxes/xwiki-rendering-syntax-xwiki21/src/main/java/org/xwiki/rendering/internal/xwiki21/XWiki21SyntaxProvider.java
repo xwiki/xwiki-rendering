@@ -29,6 +29,7 @@ import javax.inject.Singleton;
 import org.xwiki.component.annotation.Component;
 import org.xwiki.rendering.internal.xwiki20.XWiki20SyntaxProvider;
 import org.xwiki.rendering.syntax.Syntax;
+import org.xwiki.stability.SuppressForbidden;
 
 /**
  * Register the {@code xwiki/2.1} Syntax supported by this module.
@@ -36,6 +37,8 @@ import org.xwiki.rendering.syntax.Syntax;
  * @version $Id$
  * @since 13.3RC1
  */
+// Syntax providers use the javax.inject.Provider<List<Syntax>> component role, see SyntaxRegistryListener.
+@SuppressForbidden
 @Component
 @Named("xwiki/2.1")
 @Singleton

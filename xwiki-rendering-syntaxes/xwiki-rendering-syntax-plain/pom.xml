@@ -48,4 +48,31 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/internal/parser/plain/PlainTextBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/plain/PlainTextBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/plain/PlainTextStreamParser.class</exclude>
+                <exclude>org/xwiki/rendering/internal/parser/plain/PlainTextStreamParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextBlockRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextBlockRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextRendererFactory.class</exclude>
+                <exclude>org/xwiki/rendering/internal/renderer/plain/PlainTextRendererFactory$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

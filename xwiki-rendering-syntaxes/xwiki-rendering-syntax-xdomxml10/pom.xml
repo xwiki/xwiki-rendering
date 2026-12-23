@@ -68,6 +68,61 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <executions>
+          <execution>
+            <id>forbidden-javax-inject</id>
+            <configuration>
+              <excludes>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/AbstractBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/AbstractBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/DefaultBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/DefaultBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/DocumentBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/DocumentBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/EmptyLinesBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/EmptyLinesBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/FormatBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/FormatBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/HeaderBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/HeaderBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/IdBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/IdBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/ImageBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/ImageBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/LinkBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/LinkBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/ListBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/ListBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MacroBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MacroBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MacroMarkerBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MacroMarkerBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MetaDataBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/MetaDataBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/RawTextBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/RawTextBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/SpecialSymbolBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/SpecialSymbolBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/VerbatimBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/VerbatimBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/WordBlockParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/WordBlockParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/XDOMXMLContentHandlerStreamParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/XDOMXMLContentHandlerStreamParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/XDOMXMLParser.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/parser/XDOMXMLParser$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/renderer/XDOMXMLContentHandlerStreamRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/renderer/XDOMXMLContentHandlerStreamRenderer$*.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/renderer/XDOMXMLRenderer.class</exclude>
+                <exclude>org/xwiki/rendering/xdomxml10/internal/renderer/XDOMXMLRenderer$*.class</exclude>
+              </excludes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
 </project>
