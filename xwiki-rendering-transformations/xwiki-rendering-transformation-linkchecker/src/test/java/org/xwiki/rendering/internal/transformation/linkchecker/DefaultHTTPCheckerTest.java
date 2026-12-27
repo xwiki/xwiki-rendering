@@ -28,6 +28,7 @@ import com.github.tomakehurst.wiremock.junit5.WireMockTest;
 import static com.github.tomakehurst.wiremock.client.WireMock.findAll;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.notFound;
+import static com.github.tomakehurst.wiremock.client.WireMock.ok;
 import static com.github.tomakehurst.wiremock.client.WireMock.stubFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.matching.RequestPatternBuilder.allRequests;
@@ -47,6 +48,14 @@ class DefaultHTTPCheckerTest
 {
     @InjectMockComponents
     private DefaultHTTPChecker checker;
+
+    @Test
+    void checkExistingLink()
+    {
+        stubFor(get(urlEqualTo("/existing")).willReturn(ok()));
+
+        assertEquals(200, this.checker.check("http://localhost:8888/existing"));
+    }
 
     @Test
     void proxy()
